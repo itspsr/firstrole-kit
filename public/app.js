@@ -71,6 +71,13 @@ function saveJob(job) {
   return true;
 }
 
+function applyLink(job) {
+  const apply = link('Apply', job.url);
+  apply.className = 'button';
+  apply.addEventListener('click', () => saveJob(job));
+  return apply;
+}
+
 function openApplication(job) {
   byId('apply-role').textContent = job.title + ' · ' + job.company;
   const file = byId('apply-file');
@@ -107,7 +114,7 @@ function renderApplications() {
       Array.from(list.querySelectorAll('select'))[applications.findIndex(item => item.id === activeId)]?.focus();
     };
     card.append(element('h3', job.title), element('p', job.company), select,
-      button('Apply', () => openApplication(job), false),
+      applyLink(job), button('Application checklist', () => openApplication(job)),
       button('Remove', () => updateApplications(applications.filter(item => item.id !== job.id), 'Job removed.')));
     return card;
   }));
@@ -137,7 +144,7 @@ function renderJobs() {
     const note = element('p', '');
     note.setAttribute('role', 'status');
     card.append(element('h3', job.title), element('p', job.company + ' · ' + job.location),
-      button('Apply', () => openApplication(job), false), button('Save', () => {
+      applyLink(job), button('Application checklist', () => openApplication(job)), button('Save', () => {
         note.textContent = saveJob(job) ? 'Saved to tracker.' : 'Already saved.';
       }), note);
     return card;
