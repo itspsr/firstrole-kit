@@ -1,0 +1,41 @@
+{
+  "name": "firstrole-kit",
+  "version": "1.0.0",
+  "description": "Open-source entry-level job finder, graduate resume builder, and application tracker",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "firstrole-kit": "bin/start.mjs"
+  },
+  "scripts": {
+    "start": "node bin/start.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "graduate-jobs",
+    "entry-level-jobs",
+    "fresher-jobs",
+    "resume-builder",
+    "job-search",
+    "application-tracker",
+    "greenhouse",
+    "india"
+  ],
+  "files": [
+    "bin",
+    "public",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/itspsr/firstrole-kit.git"
+  },
+  "homepage": "https://github.com/itspsr/firstrole-kit#readme",
+  "bugs": {
+    "url": "https://github.com/itspsr/firstrole-kit/issues"
+  }
+}
