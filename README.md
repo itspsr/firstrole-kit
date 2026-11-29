@@ -6,6 +6,8 @@ FirstRole Kit is a free, MIT-licensed workspace for college graduates searching 
 
 ![FirstRole Kit job discovery screen with sample listings](docs/job-search.png)
 
+[Use FirstRole Kit online](https://firstrole-kit.fairpitch1.chatgpt.site) · [Download releases](https://github.com/itspsr/firstrole-kit/releases)
+
 ## Install and run
 
 Requires **Node.js 22 or newer** and npm. No accounts, database, or API keys are needed.
@@ -20,10 +22,10 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
 
 ### Install the packaged CLI
 
-Download the `firstrole-kit-1.0.0.tgz` package, then run:
+Download the `firstrole-kit-1.1.0.tgz` package, then run:
 
 ```bash
-npm install -g ./firstrole-kit-1.0.0.tgz
+npm install -g ./firstrole-kit-1.1.0.tgz
 firstrole-kit
 ```
 
@@ -31,10 +33,10 @@ Build a tarball yourself from a checkout with `npm pack`. The project has no run
 
 ## How it works
 
-1. **Find graduate jobs.** Search by role, location, and role type. Open the LinkedIn and Indeed searches for broader coverage. Add application links you find there to the tracker.
-2. **Prepare your resume.** Select an existing PDF, DOCX, or DOC file up to 10 MB, or fill out the resume builder and use the browser’s print dialog to save a PDF.
+1. **Find graduate jobs.** Search by role, location, and role type, or combine the quick filters for India, remote work, and internships. Open the LinkedIn and Indeed searches for broader coverage. Add application links you find there to the tracker.
+2. **Prepare your resume.** Select an existing PDF, DOCX, or DOC file up to 10 MB, or fill out the resume builder and use the browser’s print dialog to save a PDF. The resume checklist covers education, projects, results, and links.
 3. **Apply.** Open the employer’s application, attach your resume, and submit on the employer’s site. FirstRole Kit saves the role to the tracker when you open it from the application checklist.
-4. **Track progress.** Manually update your status to Applied, Interviewing, Offer, or Closed.
+4. **Track progress.** Manually update your status to Applied, Interviewing, Offer, or Closed. Review totals by stage and export a CSV for spreadsheets.
 
 ![Animated walkthrough showing job discovery, resume preview and application tracking with sample data](docs/demo.gif)
 
@@ -50,7 +52,7 @@ The server uses the read-only [Greenhouse Job Board API](https://docs.greenhouse
 | `PORT` | `4173` | Local HTTP port |
 | `HOST` | `127.0.0.1` | Listen on loopback by default. Use HTTPS in front of any public deployment |
 
-In-app listings depend on board availability and require outbound HTTPS access to `boards-api.greenhouse.io`. Job board search links and the manual tracker are available even when the employer feeds are unavailable. For campus or regional coverage, choose board tokens from employers that recruit in your location.
+The public website fetches listings directly from Greenhouse using the default employer boards. The installed app fetches listings through its local Node.js server and supports custom board settings. In-app listings depend on board availability and require outbound HTTPS access to `boards-api.greenhouse.io`. Job board search links and the manual tracker are available even when the employer feeds are unavailable. For campus or regional coverage, choose board tokens from employers that recruit in your location.
 
 ## Privacy
 

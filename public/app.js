@@ -1,3 +1,5 @@
+import { defaultBoards, readJobs } from './jobs.js';
+
 const byId = id => document.getElementById(id);
 const search = byId('search');
 const builder = byId('builder');
@@ -85,6 +87,14 @@ function openApplication(job) {
 
 function renderApplications() {
   const list = byId('applications');
+  const summary = byId('tracker-summary');
+  const totals = [['Total', applications.length], ...statuses.map(status => [status, applications.filter(job => job.status === status).length])];
+  summary.replaceChildren(...totals.map(([label, count]) => {
+    const stat = element('div', '');
+    stat.append(element('dt', label), element('dd', count));
+    return stat;
+  }));
+  byId('export').disabled = !applications.length;
   list.replaceChildren(...applications.map(job => {
     const card = element('li', '');
     const select = element('select', '');
@@ -114,7 +124,7 @@ function renderJobs() {
   linkedin.search = new URLSearchParams({ keywords: query, location: place });
   const indeed = new URL('https://www.indeed.com/jobs');
   indeed.search = new URLSearchParams({ q: query, l: place });
-  byId('search-links').replaceChildren(link('Search LinkedIn ↗', linkedin), link('Search Indeed ↗', indeed));
+  byId('search-links').replaceChildren(link('Search LinkedIn', linkedin), link('Search Indeed', indeed));
   const matches = jobs.filter(job => {
     const searchable = (job.title + ' ' + job.company).toLowerCase();
     const internship = /\bintern(?:ship)?\b/i.test(job.title);
@@ -150,9 +160,13 @@ async function refreshJobs() {
   refresh.disabled = true;
   byId('job-status').textContent = 'Checking employer listings…';
   try {
-    const response = await fetch('/api/jobs');
-    if (!response.ok) throw new Error('Feed unavailable');
-    feed = await response.json();
+    if (document.documentElement.dataset.hosted === 'true') {
+      feed = await readJobs(defaultBoards.split(','));
+    } else {
+      const response = await fetch('/api/jobs');
+      if (!response.ok) throw new Error('Feed unavailable');
+      feed = await response.json();
+    }
     jobs = feed.jobs;
   } catch {
     feed = { checked: 0 };
@@ -165,6 +179,32 @@ async function refreshJobs() {
 
 search.onsubmit = event => { event.preventDefault(); showJobStatus(); };
 byId('refresh').onclick = refreshJobs;
+
+for (const preset of document.querySelectorAll('[data-preset]')) {
+  preset.onclick = () => {
+    const { place, kind } = search.elements;
+    if (preset.dataset.preset === 'all') search.reset();
+    if (preset.dataset.preset === 'remote') place.value = 'Remote';
+    if (preset.dataset.preset === 'india') place.value = 'India';
+    if (preset.dataset.preset === 'intern') kind.value = 'intern';
+    showJobStatus();
+  };
+}
+
+byId('export').onclick = () => {
+  const rows = [['Job title', 'Company', 'Application URL', 'Status'],
+    ...applications.map(job => [job.title, job.company, job.url, job.status])];
+  const csv = rows.map(row => row.map(value => {
+    const safe = /^[\s]*[=+@-]|^[\t\r\n]/.test(value) ? "'" + value : value;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  }).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const download = document.createElement('a');
+  download.href = url;
+  download.download = 'firstrole-applications.csv';
+  download.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
 byId('add-job').onsubmit = event => {
   event.preventDefault();
   const values = new FormData(event.currentTarget);
